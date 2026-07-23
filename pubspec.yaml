@@ -1,0 +1,51 @@
+name: self_attendance
+description: A premium student attendance tracker app with dark neumorphic design.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+
+  # State Management
+  provider: ^6.1.2
+
+  # UI / Charts
+  fl_chart: ^0.68.0
+  table_calendar: ^3.1.2
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.0
+  shimmer: ^3.0.0
+  percent_indicator: ^4.2.3
+
+  # PDF
+  pdf: ^3.11.0
+  printing: ^5.13.1
+
+  # Notifications
+  flutter_local_notifications: ^17.2.2
+  timezone: ^0.9.4
+
+  # Storage / Preferences
+  shared_preferences: ^2.3.1
+  permission_handler: ^11.3.1
+
+  # Utils
+  intl: ^0.19.0
+  uuid: ^4.4.0
+  path_provider: ^2.1.3
+  share_plus: ^9.0.0
+  url_launcher: ^6.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
