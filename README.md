@@ -53,7 +53,7 @@
 - 🗓️ **Weekly Timetable Management**: Organize daily schedules from Monday to Saturday with time slots and classroom details.
 - 📄 **Exportable PDF Reports**: Generate styled attendance report cards and summary documents to share or print.
 - 🔔 **Smart Reminders**: Local notifications to prompt students to log attendance at scheduled times.
-- 🔐 **Authentication & Storage**: Firebase & Local persistent storage support.
+- 💾 **Storage**: Local persistent storage support.
 
 ---
 
