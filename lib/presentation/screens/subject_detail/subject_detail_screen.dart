@@ -232,6 +232,7 @@ class _SubjectDetailScreenState extends State<SubjectDetailScreen> {
     return NeumorphicCard(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
       child: TableCalendar(
+        availableGestures: AvailableGestures.horizontalSwipe,
         firstDay: DateTime(2020),
         lastDay: DateTime.now().add(const Duration(days: 365)),
         focusedDay: _focusedDay,

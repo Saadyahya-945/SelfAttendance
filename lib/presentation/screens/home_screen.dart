@@ -237,9 +237,13 @@ class _DashboardTab extends StatelessWidget {
   }
 
   void _showAddSubjectSheet(BuildContext context) {
-    showModalBottomSheet(context: context, isScrollControlled: true,
-        backgroundColor: Colors.transparent,
-        builder: (_) => const _AddSubjectSheet());
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => const _AddSubjectSheet(),
+    );
   }
 }
 
@@ -301,14 +305,16 @@ class _AddSubjectSheetState extends State<_AddSubjectSheet> {
   @override
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
-    return Container(
-      margin: EdgeInsets.only(bottom: bottomInset),
-      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-      decoration: const BoxDecoration(
-        color: AppColors.card,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      child: SafeArea(
+    return Material(
+      color: Colors.transparent,
+      child: Container(
+        margin: EdgeInsets.only(bottom: bottomInset),
+        padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+        decoration: const BoxDecoration(
+          color: AppColors.card,
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+        child: SafeArea(
         top: false,
         child: SingleChildScrollView(
           physics: const BouncingScrollPhysics(),
@@ -393,8 +399,9 @@ class _AddSubjectSheetState extends State<_AddSubjectSheet> {
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 
   Widget _buildField({required TextEditingController controller, required String label,
       required String hint, required IconData icon, String? Function(String?)? validator}) {
