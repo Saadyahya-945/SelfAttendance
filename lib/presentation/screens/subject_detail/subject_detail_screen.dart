@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -53,7 +52,7 @@ class _SubjectDetailScreenState extends State<SubjectDetailScreen> {
     final todayStatus = attendanceProvider.getTodayStatus(widget.subject.id);
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.getBackground(context),
       appBar: AppBar(
         title: Text(widget.subject.name),
         actions: [
@@ -64,24 +63,25 @@ class _SubjectDetailScreenState extends State<SubjectDetailScreen> {
         ],
       ),
       body: ListView(
+        physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
           // Stats header
           if (stats != null) ...[
-            _buildStatsSection(stats, settings.targetAttendancePct).animate().fadeIn(duration: 400.ms),
+            _buildStatsSection(stats, settings.targetAttendancePct),
             const SizedBox(height: 16),
           ],
 
           // Today's marking
-          _buildMarkTodaySection(todayStatus, attendanceProvider).animate(delay: 100.ms).fadeIn(duration: 400.ms),
+          _buildMarkTodaySection(todayStatus, attendanceProvider),
           const SizedBox(height: 16),
 
           // Calendar
-          _buildCalendar(calMap).animate(delay: 200.ms).fadeIn(duration: 400.ms),
+          _buildCalendar(calMap),
           const SizedBox(height: 16),
 
           // Selected day controls
-          _buildSelectedDayControls(attendanceProvider, calMap).animate(delay: 300.ms).fadeIn(duration: 400.ms),
+          _buildSelectedDayControls(attendanceProvider, calMap),
 
           const AppFooter(),
         ],
@@ -229,10 +229,14 @@ class _SubjectDetailScreenState extends State<SubjectDetailScreen> {
   }
 
   Widget _buildCalendar(Map<DateTime, AttendanceStatus> calMap) {
+    final textPrimary = AppColors.getTextPrimary(context);
+    final textSecondary = AppColors.getTextSecondary(context);
+    final textMuted = AppColors.getTextMuted(context);
+
     return NeumorphicCard(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
       child: TableCalendar(
-        availableGestures: AvailableGestures.horizontalSwipe,
+        availableGestures: AvailableGestures.none,
         firstDay: DateTime(2020),
         lastDay: DateTime.now().add(const Duration(days: 365)),
         focusedDay: _focusedDay,
@@ -243,24 +247,24 @@ class _SubjectDetailScreenState extends State<SubjectDetailScreen> {
         onPageChanged: (focused) => setState(() => _focusedDay = focused),
         calendarStyle: CalendarStyle(
           outsideDaysVisible: false,
-          weekendTextStyle: GoogleFonts.poppins(color: AppColors.textSecondary, fontSize: 13),
-          defaultTextStyle: GoogleFonts.poppins(color: AppColors.textPrimary, fontSize: 13),
+          weekendTextStyle: GoogleFonts.poppins(color: textSecondary, fontSize: 13),
+          defaultTextStyle: GoogleFonts.poppins(color: textPrimary, fontSize: 13),
           todayDecoration: BoxDecoration(color: AppColors.primarySoft,
               shape: BoxShape.circle, border: Border.all(color: AppColors.primary, width: 1.5)),
           todayTextStyle: GoogleFonts.poppins(color: AppColors.primary, fontWeight: FontWeight.w600, fontSize: 13),
           selectedDecoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
-          selectedTextStyle: GoogleFonts.poppins(color: AppColors.background, fontWeight: FontWeight.w600, fontSize: 13),
+          selectedTextStyle: GoogleFonts.poppins(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13),
           markerDecoration: const BoxDecoration(color: Colors.transparent),
         ),
         headerStyle: HeaderStyle(
           titleCentered: true, formatButtonVisible: false,
-          titleTextStyle: GoogleFonts.poppins(color: AppColors.textPrimary, fontWeight: FontWeight.w600, fontSize: 15),
+          titleTextStyle: GoogleFonts.poppins(color: textPrimary, fontWeight: FontWeight.w600, fontSize: 15),
           leftChevronIcon: const Icon(Icons.chevron_left_rounded, color: AppColors.primary),
           rightChevronIcon: const Icon(Icons.chevron_right_rounded, color: AppColors.primary),
         ),
         daysOfWeekStyle: DaysOfWeekStyle(
-          weekdayStyle: GoogleFonts.poppins(color: AppColors.textSecondary, fontSize: 12, fontWeight: FontWeight.w500),
-          weekendStyle: GoogleFonts.poppins(color: AppColors.textMuted, fontSize: 12),
+          weekdayStyle: GoogleFonts.poppins(color: textSecondary, fontSize: 12, fontWeight: FontWeight.w500),
+          weekendStyle: GoogleFonts.poppins(color: textMuted, fontSize: 12),
         ),
         calendarBuilders: CalendarBuilders(
           defaultBuilder: (context, day, focusedDay) {

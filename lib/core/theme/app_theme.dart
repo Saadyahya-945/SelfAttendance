@@ -235,25 +235,35 @@ class AppTheme {
     bool glowing = false,
     Color? glowColor,
     double radius = 24,
+    bool isDark = true,
   }) {
+    final cardColor = isDark ? AppColors.card : Colors.white;
+    final borderColor = glowing
+        ? (glowColor ?? AppColors.borderGlow)
+        : (isDark ? AppColors.border : AppColors.lightBorder);
+    final shadowDark = isDark
+        ? AppColors.shadowDark.withValues(alpha: 0.8)
+        : Colors.black.withValues(alpha: 0.05);
+    final shadowLight = isDark
+        ? AppColors.shadowLight.withValues(alpha: 0.5)
+        : Colors.white;
+
     return BoxDecoration(
-      color: AppColors.card,
+      color: cardColor,
       borderRadius: BorderRadius.circular(radius),
       border: Border.all(
-        color: glowing
-            ? (glowColor ?? AppColors.borderGlow)
-            : AppColors.border,
+        color: borderColor,
         width: glowing ? 1.5 : 1,
       ),
       boxShadow: [
         BoxShadow(
-          color: AppColors.shadowDark.withValues(alpha: 0.8),
+          color: shadowDark,
           offset: const Offset(4, 4),
           blurRadius: 12,
           spreadRadius: 0,
         ),
         BoxShadow(
-          color: AppColors.shadowLight.withValues(alpha: 0.5),
+          color: shadowLight,
           offset: const Offset(-2, -2),
           blurRadius: 8,
           spreadRadius: 0,

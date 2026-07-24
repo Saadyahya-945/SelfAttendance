@@ -15,18 +15,28 @@ class SubjectCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final pct = stats.attendancePercentage;
     final color = AppColors.attendanceColor(pct);
+    final cardBg = AppColors.getCard(context);
+    final cardBorder = AppColors.getBorder(context);
+    final textPrimary = AppColors.getTextPrimary(context);
+    final textSecondary = AppColors.getTextSecondary(context);
+    final textMuted = AppColors.getTextMuted(context);
+    final isDark = AppColors.isDark(context);
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: AppColors.card,
+          color: cardBg,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: AppColors.border, width: 1),
+          border: Border.all(color: cardBorder, width: 1),
           boxShadow: [
             BoxShadow(color: color.withValues(alpha: 0.08), blurRadius: 16, offset: const Offset(0, 4)),
-            const BoxShadow(color: AppColors.shadowDark, blurRadius: 8, offset: Offset(3, 3)),
+            BoxShadow(
+              color: isDark ? AppColors.shadowDark : Colors.black.withValues(alpha: 0.05),
+              blurRadius: 8,
+              offset: const Offset(3, 3),
+            ),
           ],
         ),
         child: Material(
@@ -64,7 +74,7 @@ class SubjectCard extends StatelessWidget {
                           children: [
                             Text(stats.subject.name,
                                 style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600,
-                                    color: AppColors.textPrimary),
+                                    color: textPrimary),
                                 maxLines: 1, overflow: TextOverflow.ellipsis),
                             const SizedBox(height: 2),
                             Row(
@@ -80,7 +90,7 @@ class SubjectCard extends StatelessWidget {
                                 const SizedBox(width: 8),
                                 Expanded(
                                   child: Text(stats.subject.teacherName,
-                                      style: GoogleFonts.poppins(fontSize: 11, color: AppColors.textSecondary),
+                                      style: GoogleFonts.poppins(fontSize: 11, color: textSecondary),
                                       maxLines: 1, overflow: TextOverflow.ellipsis),
                                 ),
                               ],
@@ -106,10 +116,10 @@ class SubjectCard extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      _StatChip(label: 'Present', value: '${stats.presentCount}', color: AppColors.present),
-                      _StatChip(label: 'Absent', value: '${stats.absentCount}', color: AppColors.absent),
-                      _StatChip(label: 'Cancelled', value: '${stats.cancelledCount}', color: AppColors.cancelled),
-                      _StatChip(label: 'Total', value: '${stats.totalConducted}', color: AppColors.textSecondary),
+                      _StatChip(label: 'Present', value: '${stats.presentCount}', color: AppColors.present, labelColor: textMuted),
+                      _StatChip(label: 'Absent', value: '${stats.absentCount}', color: AppColors.absent, labelColor: textMuted),
+                      _StatChip(label: 'Cancelled', value: '${stats.cancelledCount}', color: AppColors.cancelled, labelColor: textMuted),
+                      _StatChip(label: 'Total', value: '${stats.totalConducted}', color: textSecondary, labelColor: textMuted),
                     ],
                   ),
                 ],
@@ -129,14 +139,15 @@ class _StatChip extends StatelessWidget {
   final String label;
   final String value;
   final Color color;
-  const _StatChip({required this.label, required this.value, required this.color});
+  final Color? labelColor;
+  const _StatChip({required this.label, required this.value, required this.color, this.labelColor});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         Text(value, style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w600, color: color)),
-        Text(label, style: GoogleFonts.poppins(fontSize: 10, color: AppColors.textMuted)),
+        Text(label, style: GoogleFonts.poppins(fontSize: 10, color: labelColor ?? AppColors.textMuted)),
       ],
     );
   }

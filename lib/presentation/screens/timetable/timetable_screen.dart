@@ -62,20 +62,20 @@ class _TimetableScreenState extends State<TimetableScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.getBackground(context),
       appBar: AppBar(
         title: const Text('Timetable'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(48),
           child: Container(
-            color: AppColors.surface,
+            color: AppColors.getSurface(context),
             child: TabBar(
               controller: _tabController, isScrollable: true,
               tabAlignment: TabAlignment.start,
               indicatorColor: AppColors.primary, indicatorWeight: 2.5,
               labelStyle: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600),
               unselectedLabelStyle: GoogleFonts.poppins(fontSize: 12),
-              labelColor: AppColors.primary, unselectedLabelColor: AppColors.textMuted,
+              labelColor: AppColors.primary, unselectedLabelColor: AppColors.getTextMuted(context),
               tabs: _days.map((d) => Tab(text: d.substring(0, 3))).toList(),
             ),
           ),
