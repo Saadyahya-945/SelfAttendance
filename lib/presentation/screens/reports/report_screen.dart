@@ -30,7 +30,7 @@ class _ReportScreenState extends State<ReportScreen> {
       _selectedSubjectIds.addAll(stats.map((s) => s.subject.id));
     }
     return Scaffold(
-      backgroundColor: AppColors.getBackground(context),
+      backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Attendance Report')),
       body: stats.isEmpty
           ? _buildEmptyState()
@@ -146,8 +146,8 @@ class _ReportScreenState extends State<ReportScreen> {
     final filtered = stats.where((s) => _selectedSubjectIds.contains(s.subject.id)).toList();
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-      decoration: BoxDecoration(color: AppColors.getSurface(context),
-          border: Border(top: BorderSide(color: AppColors.getBorder(context)))),
+      decoration: const BoxDecoration(color: AppColors.surface,
+          border: Border(top: BorderSide(color: AppColors.border))),
       child: GlowButton(
         label: _isGenerating ? 'Generating PDF...' : 'Export Report as PDF',
         width: double.infinity, isLoading: _isGenerating, icon: Icons.picture_as_pdf_rounded,

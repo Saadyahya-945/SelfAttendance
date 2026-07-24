@@ -34,7 +34,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.getBackground(context),
+      backgroundColor: AppColors.background,
       body: IndexedStack(index: _currentIndex, children: _screens),
       bottomNavigationBar: CustomBottomNavBar(
         currentIndex: _currentIndex,
@@ -50,7 +50,7 @@ class _DashboardTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.getBackground(context),
+      backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(children: [
           _buildHeader(context),
@@ -64,9 +64,6 @@ class _DashboardTab extends StatelessWidget {
   Widget _buildHeader(BuildContext context) {
     final auth = context.watch<AuthProvider>();
     final displayName = auth.firstName.isNotEmpty ? auth.firstName : 'Student';
-    final textPrimary = AppColors.getTextPrimary(context);
-    final textSecondary = AppColors.getTextSecondary(context);
-
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
       child: Row(
@@ -77,9 +74,9 @@ class _DashboardTab extends StatelessWidget {
               children: [
                 Text('Hello, $displayName 👋',
                     style: GoogleFonts.poppins(fontSize: 22, fontWeight: FontWeight.w700,
-                        color: textPrimary)),
+                        color: AppColors.textPrimary)),
                 Text('Track your attendance below',
-                    style: GoogleFonts.poppins(fontSize: 13, color: textSecondary)),
+                    style: GoogleFonts.poppins(fontSize: 13, color: AppColors.textSecondary)),
               ],
             ),
           ),

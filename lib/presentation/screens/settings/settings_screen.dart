@@ -26,50 +26,12 @@ class SettingsScreen extends StatelessWidget {
     final settings = context.watch<SettingsProvider>();
     final auth = context.watch<AuthProvider>();
     return Scaffold(
-      backgroundColor: AppColors.getBackground(context),
+      backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
           _buildProfileCard(context, auth).animate().fadeIn(duration: 400.ms),
-          const SizedBox(height: 16),
-
-          const _SectionHeader(title: 'Appearance'),
-          NeumorphicCard(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      width: 36, height: 36,
-                      decoration: BoxDecoration(color: AppColors.primarySoft, borderRadius: BorderRadius.circular(10)),
-                      child: Icon(
-                        settings.darkMode ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
-                        color: AppColors.primary, size: 18,
-                      ),
-                    ),
-                    const SizedBox(width: 14),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Light Theme',
-                            style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w500, color: AppColors.textPrimary)),
-                        Text(settings.darkMode ? 'Disabled (Dark Mode Active)' : 'Enabled (Light Mode Active)',
-                            style: GoogleFonts.poppins(fontSize: 12, color: AppColors.textSecondary)),
-                      ],
-                    ),
-                  ],
-                ),
-                Switch(
-                  value: !settings.darkMode,
-                  onChanged: (isLight) => settings.setDarkMode(!isLight),
-                  activeThumbColor: AppColors.primary,
-                ),
-              ],
-            ),
-          ).animate(delay: 100.ms).fadeIn(duration: 400.ms),
           const SizedBox(height: 16),
 
           const _SectionHeader(title: 'Attendance'),

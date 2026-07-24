@@ -22,18 +22,13 @@ class CustomBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final navBg = AppColors.getSurface(context);
-    final navBorder = AppColors.getBorder(context);
-    final textMuted = AppColors.getTextMuted(context);
-    final isDark = AppColors.isDark(context);
-
     return Container(
       decoration: BoxDecoration(
-        color: navBg,
-        border: Border(top: BorderSide(color: navBorder, width: 1)),
+        color: AppColors.surface,
+        border: const Border(top: BorderSide(color: AppColors.border, width: 1)),
         boxShadow: [
           BoxShadow(
-            color: isDark ? AppColors.shadowDark.withValues(alpha: 0.8) : Colors.black.withValues(alpha: 0.05),
+            color: AppColors.shadowDark.withValues(alpha: 0.8),
             blurRadius: 16,
             offset: const Offset(0, -4),
           ),
@@ -64,7 +59,7 @@ class CustomBottomNavBar extends StatelessWidget {
                       children: [
                         Icon(
                           item.icon,
-                          color: isSelected ? AppColors.primary : textMuted,
+                          color: isSelected ? AppColors.primary : AppColors.textMuted,
                           size: isSelected ? 24 : 20,
                         ),
                         const SizedBox(height: 4),
@@ -75,7 +70,7 @@ class CustomBottomNavBar extends StatelessWidget {
                             style: GoogleFonts.poppins(
                               fontSize: 10,
                               fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                              color: isSelected ? AppColors.primary : textMuted,
+                              color: isSelected ? AppColors.primary : AppColors.textMuted,
                             ),
                           ),
                         ),

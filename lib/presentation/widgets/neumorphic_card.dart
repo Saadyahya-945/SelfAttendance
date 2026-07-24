@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:self_attendance/core/theme/app_colors.dart';
 import 'package:self_attendance/core/theme/app_theme.dart';
 
 class NeumorphicCard extends StatelessWidget {
@@ -28,7 +27,6 @@ class NeumorphicCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = AppColors.isDark(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -40,7 +38,6 @@ class NeumorphicCard extends StatelessWidget {
           glowing: glowing,
           glowColor: glowColor,
           radius: radius,
-          isDark: isDark,
         ),
         child: child,
       ),
@@ -112,7 +109,6 @@ class _AnimatedNeumorphicCardState extends State<AnimatedNeumorphicCard>
 
   @override
   Widget build(BuildContext context) {
-    final isDark = AppColors.isDark(context);
     return GestureDetector(
       onTapDown: _onTapDown,
       onTapUp: _onTapUp,
@@ -125,7 +121,6 @@ class _AnimatedNeumorphicCardState extends State<AnimatedNeumorphicCard>
           decoration: AppTheme.neumorphicCard(
             glowing: widget.glowing || _isPressed,
             radius: widget.radius,
-            isDark: isDark,
           ),
           child: widget.child,
         ),

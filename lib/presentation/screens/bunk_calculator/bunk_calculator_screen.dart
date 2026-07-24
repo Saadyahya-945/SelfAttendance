@@ -31,7 +31,7 @@ class _BunkCalculatorScreenState extends State<BunkCalculatorScreen> {
   Widget build(BuildContext context) {
     final stats = context.watch<SubjectProvider>().allStats;
     return Scaffold(
-      backgroundColor: AppColors.getBackground(context),
+      backgroundColor: AppColors.background,
       appBar: AppBar(title: const Text('Bunk Calculator')),
       body: Column(
         children: [

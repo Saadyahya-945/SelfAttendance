@@ -40,9 +40,7 @@ class App extends StatelessWidget {
           return MaterialApp(
             title: AppConstants.appName,
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.lightTheme,
-            darkTheme: AppTheme.darkTheme,
-            themeMode: settings.darkMode ? ThemeMode.dark : ThemeMode.light,
+            theme: AppTheme.darkTheme,
             initialRoute: AppConstants.splashRoute,
             routes: {
               AppConstants.splashRoute: (_) => const SplashScreen(),
