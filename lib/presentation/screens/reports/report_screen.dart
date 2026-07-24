@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:self_attendance/core/theme/app_colors.dart';
@@ -18,7 +17,6 @@ class ReportScreen extends StatefulWidget {
 }
 
 class _ReportScreenState extends State<ReportScreen> {
-  DateTime _selectedMonth = DateTime.now();
   final Set<String> _selectedSubjectIds = {};
   bool _selectAll = true;
   bool _isGenerating = false;
@@ -42,8 +40,6 @@ class _ReportScreenState extends State<ReportScreen> {
                   child: ListView(
                     padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
                     children: [
-                      _buildMonthPicker(),
-                      const SizedBox(height: 16),
                       _buildSubjectSelector(stats),
                       const SizedBox(height: 8),
                       _buildPreview(stats),
@@ -55,32 +51,6 @@ class _ReportScreenState extends State<ReportScreen> {
               ],
             ),
     );
-  }
-
-  Widget _buildMonthPicker() {
-    return NeumorphicCard(
-      padding: const EdgeInsets.all(16),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          IconButton(
-            icon: const Icon(Icons.chevron_left_rounded, color: AppColors.primary),
-            onPressed: () => setState(() {
-              _selectedMonth = DateTime(_selectedMonth.year, _selectedMonth.month - 1);
-            }),
-          ),
-          Text('${_monthName(_selectedMonth.month)} ${_selectedMonth.year}',
-              style: GoogleFonts.poppins(fontSize: 18, fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary)),
-          IconButton(
-            icon: const Icon(Icons.chevron_right_rounded, color: AppColors.primary),
-            onPressed: () => setState(() {
-              _selectedMonth = DateTime(_selectedMonth.year, _selectedMonth.month + 1);
-            }),
-          ),
-        ],
-      ),
-    ).animate().fadeIn(duration: 400.ms);
   }
 
   Widget _buildSubjectSelector(List<SubjectStats> stats) {
@@ -192,7 +162,7 @@ class _ReportScreenState extends State<ReportScreen> {
       final auth = context.read<AuthProvider>();
       final file = await _pdfService.generateAttendanceReport(
         studentName: auth.userName, studentEmail: auth.userEmail,
-        month: _selectedMonth, stats: stats,
+        stats: stats,
       );
       await _pdfService.sharePdf(file);
     } catch (e) {
@@ -220,11 +190,5 @@ class _ReportScreenState extends State<ReportScreen> {
         ],
       ),
     );
-  }
-
-  String _monthName(int month) {
-    const names = ['', 'January', 'February', 'March', 'April', 'May', 'June',
-        'July', 'August', 'September', 'October', 'November', 'December'];
-    return names[month];
   }
 }

@@ -11,11 +11,10 @@ class PdfService {
   Future<File> generateAttendanceReport({
     required String studentName,
     required String studentEmail,
-    required DateTime month,
     required List<SubjectStats> stats,
   }) async {
     final pdf = pw.Document();
-    final monthStr = DateFormat('MMMM yyyy').format(month);
+    final dateStr = DateFormat('dd MMM yyyy').format(DateTime.now());
 
     final font = await PdfGoogleFonts.poppinsRegular();
     final fontBold = await PdfGoogleFonts.poppinsBold();
@@ -34,7 +33,7 @@ class PdfService {
         header: (context) => _buildHeader(
           fontBold: fontBold,
           font: font,
-          monthStr: monthStr,
+          dateStr: dateStr,
           studentName: studentName,
           studentEmail: studentEmail,
         ),
@@ -48,7 +47,7 @@ class PdfService {
     );
 
     final dir = await getApplicationDocumentsDirectory();
-    final filename = 'self_attendance_${DateFormat('MMM_yyyy').format(month)}.pdf';
+    const filename = 'self_attendance_report.pdf';
     final file = File('${dir.path}/$filename');
     await file.writeAsBytes(await pdf.save());
     return file;
@@ -57,7 +56,7 @@ class PdfService {
   pw.Widget _buildHeader({
     required pw.Font fontBold,
     required pw.Font font,
-    required String monthStr,
+    required String dateStr,
     required String studentName,
     required String studentEmail,
   }) {
@@ -89,9 +88,9 @@ class PdfService {
                 color: const PdfColor.fromInt(0xFF94A3B8))),
           ])),
           pw.Column(crossAxisAlignment: pw.CrossAxisAlignment.end, children: [
-            pw.Text('Month', style: pw.TextStyle(font: font, fontSize: 10,
+            pw.Text('Generated', style: pw.TextStyle(font: font, fontSize: 10,
                 color: const PdfColor.fromInt(0xFF4B5563))),
-            pw.Text(monthStr, style: pw.TextStyle(font: fontBold, fontSize: 16,
+            pw.Text(dateStr, style: pw.TextStyle(font: fontBold, fontSize: 16,
                 color: const PdfColor.fromInt(0xFFF1F5F9))),
           ]),
         ]),

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -64,24 +63,25 @@ class _SubjectDetailScreenState extends State<SubjectDetailScreen> {
         ],
       ),
       body: ListView(
+        physics: const BouncingScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
           // Stats header
           if (stats != null) ...[
-            _buildStatsSection(stats, settings.targetAttendancePct).animate().fadeIn(duration: 400.ms),
+            _buildStatsSection(stats, settings.targetAttendancePct),
             const SizedBox(height: 16),
           ],
 
           // Today's marking
-          _buildMarkTodaySection(todayStatus, attendanceProvider).animate(delay: 100.ms).fadeIn(duration: 400.ms),
+          _buildMarkTodaySection(todayStatus, attendanceProvider),
           const SizedBox(height: 16),
 
           // Calendar
-          _buildCalendar(calMap).animate(delay: 200.ms).fadeIn(duration: 400.ms),
+          _buildCalendar(calMap),
           const SizedBox(height: 16),
 
           // Selected day controls
-          _buildSelectedDayControls(attendanceProvider, calMap).animate(delay: 300.ms).fadeIn(duration: 400.ms),
+          _buildSelectedDayControls(attendanceProvider, calMap),
 
           const AppFooter(),
         ],
@@ -232,6 +232,11 @@ class _SubjectDetailScreenState extends State<SubjectDetailScreen> {
     return NeumorphicCard(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 16),
       child: TableCalendar(
+        availableGestures: AvailableGestures.horizontalSwipe,
+        sixWeekMonthsEnforced: true,
+        rowHeight: 44.0,
+        pageAnimationDuration: const Duration(milliseconds: 300),
+        pageAnimationCurve: Curves.easeOutCubic,
         firstDay: DateTime(2020),
         lastDay: DateTime.now().add(const Duration(days: 365)),
         focusedDay: _focusedDay,
