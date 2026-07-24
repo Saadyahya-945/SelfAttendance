@@ -39,8 +39,6 @@
 
 </div>
 
-> 💡 *Tip: Place your screenshot files (`dashboard.png`, `subject_detail.png`, `calendar.png`, `timetable.png`, `bunk_calculator.png`, `reports.png`, and `settings.png`) inside the [`assets/screenshots/`](file:///d:/AttendanceNew/assets/screenshots) folder to showcase them.*
-
 ---
 
 ## ✨ Features
